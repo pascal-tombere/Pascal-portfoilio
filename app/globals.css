@@ -1,0 +1,316 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "lenis/dist/lenis.css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.145 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.145 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+  --primary: oklch(0.205 0 0);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.97 0 0);
+  --secondary-foreground: oklch(0.205 0 0);
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.556 0 0);
+  --accent: oklch(0.97 0 0);
+  --accent-foreground: oklch(0.205 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(0.577 0.245 27.325);
+  --border: oklch(0.922 0 0);
+  --input: oklch(0.922 0 0);
+  --ring: oklch(0.708 0 0);
+  --chart-1: oklch(0.646 0.222 41.116);
+  --chart-2: oklch(0.6 0.118 184.704);
+  --chart-3: oklch(0.398 0.07 227.392);
+  --chart-4: oklch(0.828 0.189 84.429);
+  --chart-5: oklch(0.769 0.188 70.08);
+  --radius: 0.625rem;
+  --sidebar: oklch(0.985 0 0);
+  --sidebar-foreground: oklch(0.145 0 0);
+  --sidebar-primary: oklch(0.205 0 0);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.97 0 0);
+  --sidebar-accent-foreground: oklch(0.205 0 0);
+  --sidebar-border: oklch(0.922 0 0);
+  --sidebar-ring: oklch(0.708 0 0);
+  /* Updated font variables with explicit fallbacks for deployment */
+  --font-inter: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-instrument-serif: "Instrument Serif", ui-serif, serif;
+}
+
+@theme inline {
+  --font-sans: var(--font-inter);
+  --font-serif: var(--font-instrument-serif);
+  --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Consolas, "Liberation Mono", Menlo, monospace;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* Custom styles for the landing page */
+.text-balance {
+  text-wrap: balance;
+}
+
+.text-pretty {
+  text-wrap: pretty;
+}
+
+.font-inter {
+  font-family: var(--font-inter), ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.font-instrument-serif {
+  font-family: var(--font-instrument-serif);
+  font-display: swap;
+}
+
+/* Added explicit font loading optimization */
+@supports (font-display: swap) {
+  @font-face {
+    font-family: "Instrument Serif";
+    font-display: swap;
+  }
+}
+
+.mix-blend-multiply {
+  mix-blend-mode: multiply;
+}
+
+.backdrop-blur-custom {
+  backdrop-filter: blur(8.25px);
+}
+
+/* Infinite horizontal scroll animation */
+@keyframes infinite-scroll {
+  0% {
+    transform: translateX(0);
+  }
+
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-infinite-scroll {
+  animation: infinite-scroll 20s linear infinite;
+}
+
+/* Dark Mode — warmer depth, not flat inversion */
+html.dark,
+html.dark body {
+  background-color: #1a1816 !important;
+  color: #f7f5f3 !important;
+}
+
+html.dark .bg-\[\#F7F5F3\],
+html.dark .bg-background {
+  background:
+    radial-gradient(ellipse 90% 55% at 50% -8%, rgba(247, 245, 243, 0.06) 0%, transparent 55%),
+    radial-gradient(ellipse 70% 45% at 100% 0%, rgba(201, 160, 108, 0.05) 0%, transparent 45%),
+    linear-gradient(180deg, #2b2724 0%, #1f1c1a 48%, #1a1816 100%) !important;
+  background-color: #1a1816 !important;
+  color: #f7f5f3 !important;
+}
+
+html.dark .text-\[\#37322F\],
+html.dark .text-\[\#49423D\],
+html.dark .text-\[\#2F3037\] {
+  color: #f7f5f3 !important;
+}
+
+html.dark .text-\[rgba\(55\,50\,47\,0\.80\)\],
+html.dark .text-\[\#605A57\],
+html.dark .text-\[\#828387\] {
+  color: rgba(247, 245, 243, 0.78) !important;
+}
+
+html.dark .text-\[rgba\(73\,66\,61\,0\.90\)\],
+html.dark .text-\[rgba\(73\,66\,61\,0\.70\)\] {
+  color: rgba(247, 245, 243, 0.68) !important;
+}
+
+html.dark .text-\[rgba\(73\,66\,61\,0\.50\)\] {
+  color: rgba(247, 245, 243, 0.45) !important;
+}
+
+/* Primary buttons invert to cream */
+html.dark .bg-\[\#37322F\] {
+  background: linear-gradient(180deg, #f7f5f3 0%, #ebe6e1 100%) !important;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.35) inset, 0 8px 24px rgba(0, 0, 0, 0.25) !important;
+}
+
+html.dark .bg-\[\#37322F\] .text-white,
+html.dark .bg-\[\#37322F\] * {
+  color: #2a2522 !important;
+}
+
+html.dark .bg-\[\#37322F\] img.invert,
+html.dark .bg-\[\#37322F\] img.brightness-0 {
+  filter: brightness(0) invert(0) !important;
+}
+
+/* Elevated cards & surfaces */
+html.dark .bg-white {
+  background: linear-gradient(180deg, #3f3a37 0%, #35302d 100%) !important;
+  color: #f7f5f3 !important;
+  border-color: rgba(247, 245, 243, 0.1) !important;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.06) inset,
+    0 12px 40px rgba(0, 0, 0, 0.22) !important;
+}
+
+html.dark .hover\:bg-gray-50:hover {
+  background-color: #4a4542 !important;
+}
+
+html.dark .border-\[\#E0DEDB\],
+html.dark .border-\[\#E3E2E1\] {
+  border-color: rgba(247, 245, 243, 0.12) !important;
+}
+
+html.dark .border-\[rgba\(55\,50\,47\,0\.12\)\],
+html.dark .border-\[rgba\(55\,50\,47\,0\.06\)\] {
+  border-color: rgba(247, 245, 243, 0.1) !important;
+}
+
+html.dark .bg-\[rgba\(55\,50\,47\,0\.12\)\],
+html.dark .bg-\[rgba\(55\,50\,47\,0\.06\)\] {
+  background-color: rgba(247, 245, 243, 0.08) !important;
+}
+
+html.dark .shadow-\[1px_0px_0px_white\] {
+  box-shadow: 1px 0px 0px rgba(247, 245, 243, 0.08) !important;
+}
+
+html.dark .shadow-\[0px_1px_0px_white\] {
+  box-shadow: 0px 1px 0px rgba(247, 245, 243, 0.08) !important;
+}
+
+html.dark .shadow-\[0px_0px_0px_2px_white\] {
+  box-shadow: 0px 0px 0px 1.5px rgba(247, 245, 243, 0.12) !important;
+}
+
+html.dark .backdrop-blur-sm {
+  background-color: rgba(38, 34, 31, 0.72) !important;
+  backdrop-filter: blur(14px) !important;
+}
+
+html.dark .from-\[\#F7F5F3\] {
+  --tw-gradient-from: #1a1816 !important;
+}
+
+html.dark .bg-\[\#322D2B\] {
+  background-color: #f7f5f3 !important;
+}
+
+html.dark img[src="/gradient-pattern.svg"] {
+  opacity: 0.22 !important;
+  mix-blend-mode: soft-light !important;
+  filter: hue-rotate(10deg) saturate(0.45) brightness(0.55) !important;
+}
+
+html.dark svg rect[stroke="#37322F"] {
+  stroke: #f7f5f3 !important;
+}
+
+html.dark svg rect[fill="#37322F"] {
+  fill: #f7f5f3 !important;
+}
+
+html.dark svg path[stroke="#46413E"],
+html.dark svg path[stroke="#37322F"] {
+  stroke: #f7f5f3 !important;
+}
+
+html.dark .border-\[rgba\(2\,6\,23\,0\.08\)\] {
+  border-color: rgba(247, 245, 243, 0.08) !important;
+}
+
+html.dark .shadow-\[0px_0px_0px_4px_rgba\(55\,50\,47\,0\.05\)\] {
+  box-shadow: 0 0 0 4px rgba(247, 245, 243, 0.04) !important;
+}
+
+html.dark .shadow-\[0px_2px_4px_rgba\(50\,45\,43\,0\.06\)\] {
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2) !important;
+}
+
+html.dark .shadow-\[0px_0px_0px_0\.75px_\#E0DEDB_inset\] {
+  box-shadow: 0 0 0 0.75px rgba(247, 245, 243, 0.12) inset !important;
+}
+
+/* View Transitions — direction-based layering (fixes dark-mode friction) */
+::view-transition-group(root) {
+  animation-duration: 0.65s;
+  animation-timing-function: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+::view-transition-new(root),
+::view-transition-old(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+html[data-theme-transition="to-dark"]::view-transition-new(root) {
+  z-index: 2;
+}
+
+html[data-theme-transition="to-dark"]::view-transition-old(root) {
+  z-index: 1;
+}
+
+html[data-theme-transition="to-light"]::view-transition-old(root) {
+  z-index: 2;
+}
+
+html[data-theme-transition="to-light"]::view-transition-new(root) {
+  z-index: 1;
+}
